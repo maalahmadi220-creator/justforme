@@ -1,0 +1,5 @@
+{
+  "alert_level": "serious",
+  "defaults": { "timeout_seconds": 10, "slow_ms": 3000, "ssl_warn_days": 14 },
+  "sites": []
+}

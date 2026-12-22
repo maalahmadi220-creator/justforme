@@ -1,0 +1,27 @@
+name: Uptime monitor
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub may delay runs by a few minutes)
+  workflow_dispatch: {}     # "Run workflow" button for a manual check
+  push:
+    paths: ["uptime-monitor/**", ".github/workflows/uptime.yml"]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sites and open/close alert issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 uptime-monitor/alert.py

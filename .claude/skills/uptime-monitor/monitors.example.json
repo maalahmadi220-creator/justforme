@@ -1,0 +1,13 @@
+{
+  "alert_level": "serious",
+  "defaults": {
+    "timeout_seconds": 10,
+    "slow_ms": 3000,
+    "ssl_warn_days": 14
+  },
+  "sites": [
+    { "name": "Website", "url": "https://example.com" },
+    { "name": "API health", "url": "https://api.example.com/health", "expect_text": "ok" },
+    { "name": "Login page", "url": "https://example.com/login", "expect_status": [200, 399], "slow_ms": 2000 }
+  ]
+}
